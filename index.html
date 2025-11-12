@@ -251,18 +251,36 @@
           <div class="menu-item" data-image="img/aji.jpg">
             <span class="item-name">自家製鯵の開き</span>
             <span class="dots"></span>
-            <span class="item-price">¥750</span>
+            <span class="item-price">¥680</span>
           </div>
 
           <div class="menu-item" data-image="img/keihan.jpg">
             <span class="item-name">奄美鶏飯</span>
             <span class="dots"></span>
-            <span class="item-price">¥800</span>
+            <span class="item-price">¥880</span>
           </div>
         </div>
 
         <div class="category">
           <h2 class="category-title">🌶️ アジアン屋台</h2>
+          <div class="menu-item" data-image="img/yum-woon-sen.jpg">
+            <span class="item-name">ヤムウンセン</span>
+            <span class="dots"></span>
+            <span class="item-price">¥480</span>
+          </div>
+
+          <div class="menu-item" data-image="img/spring-roll.jpg">
+            <span class="item-name">生春巻き</span>
+            <span class="dots"></span>
+            <span class="item-price">¥480</span>
+          </div>
+
+          <div class="menu-item" data-image="img/gyoza.jpg">
+            <span class="item-name">揚げ餃子</span>
+            <span class="dots"></span>
+            <span class="item-price">¥480</span>
+          </div>
+
           <div class="menu-item" data-image="img/gapao.jpg">
             <span class="item-name">ガパオライス</span>
             <span class="dots"></span>
@@ -279,24 +297,6 @@
             <span class="dots"></span>
             <span class="item-price">¥880</span>
           </div>
-
-          <div class="menu-item" data-image="img/spring-roll.jpg">
-            <span class="item-name">生春巻き</span>
-            <span class="dots"></span>
-            <span class="item-price">¥580</span>
-          </div>
-
-          <div class="menu-item" data-image="img/gyoza.jpg">
-            <span class="item-name">揚げ餃子</span>
-            <span class="dots"></span>
-            <span class="item-price">¥680</span>
-          </div>
-
-          <div class="menu-item" data-image="img/yum-woon-sen.jpg">
-            <span class="item-name">ヤムウンセン</span>
-            <span class="dots"></span>
-            <span class="item-price">¥780</span>
-          </div>
         </div>
       </div>
     </div>
@@ -311,27 +311,27 @@
 
     <script>
       // モーダル要素を取得
-      const modal = document.getElementById('imageModal');
-      const modalImage = document.getElementById('modalImage');
-      const closeBtn = document.querySelector('.close-modal');
+      const modal = document.getElementById("imageModal");
+      const modalImage = document.getElementById("modalImage");
+      const closeBtn = document.querySelector(".close-modal");
 
       // モーダルを開く関数
       function openModal(imagePath) {
         modalImage.src = imagePath;
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
       }
 
       // モーダルを閉じる関数
       function closeModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = 'auto';
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
       }
 
       // メニューアイテムにクリックイベントを設定
-      document.querySelectorAll('.menu-item').forEach(item => {
-        item.addEventListener('click', function() {
-          const imagePath = this.getAttribute('data-image');
+      document.querySelectorAll(".menu-item").forEach((item) => {
+        item.addEventListener("click", function () {
+          const imagePath = this.getAttribute("data-image");
           if (imagePath) {
             openModal(imagePath);
           }
@@ -339,18 +339,18 @@
       });
 
       // 閉じるボタンクリック
-      closeBtn.addEventListener('click', closeModal);
+      closeBtn.addEventListener("click", closeModal);
 
       // モーダル背景クリックで閉じる
-      modal.addEventListener('click', function(e) {
+      modal.addEventListener("click", function (e) {
         if (e.target === modal) {
           closeModal();
         }
       });
 
       // ESCキーで閉じる
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("active")) {
           closeModal();
         }
       });
