@@ -95,6 +95,7 @@
         padding: 18px 0;
         border-bottom: 1px dashed #ddd;
         transition: all 0.3s;
+        cursor: pointer;
       }
 
       .menu-item:hover {
@@ -129,6 +130,73 @@
         margin: 0 15px 5px 15px;
       }
 
+      /* モーダルスタイル */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        animation: fadeIn 0.3s;
+      }
+
+      .modal.active {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        position: relative;
+        max-width: 90%;
+        max-height: 90%;
+        animation: zoomIn 0.3s;
+      }
+
+      .modal-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        color: #fff;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .close-modal:hover {
+        color: #d4313e;
+        transform: scale(1.2);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes zoomIn {
+        from {
+          transform: scale(0.5);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+
       @media (max-width: 600px) {
         .header h1 {
           font-size: 32px;
@@ -149,6 +217,11 @@
         .item-price {
           font-size: 20px;
         }
+
+        .close-modal {
+          top: -35px;
+          font-size: 35px;
+        }
       }
     </style>
   </head>
@@ -162,56 +235,64 @@
       <div class="menu-content">
         <div class="category">
           <h2 class="category-title">🐟 和の逸品</h2>
-          <div class="menu-item">
-            <span class="item-name">自家製鯵の開き</span>
+
+          <div class="menu-item" data-image="img/kamenote.jpg">
+            <span class="item-name">亀の手塩茹で</span>
             <span class="dots"></span>
-            <span class="item-price">¥680</span>
+            <span class="item-price">¥400</span>
           </div>
-          <div class="menu-item">
+
+          <div class="menu-item" data-image="img/mozuku-tofu.jpg">
             <span class="item-name">もずくさっぱり冷奴</span>
             <span class="dots"></span>
             <span class="item-price">¥480</span>
           </div>
-          <div class="menu-item">
-            <span class="item-name">鶏飯</span>
+
+          <div class="menu-item" data-image="img/aji.jpg">
+            <span class="item-name">自家製鯵の開き</span>
             <span class="dots"></span>
-            <span class="item-price">¥780</span>
+            <span class="item-price">¥750</span>
           </div>
-          <div class="menu-item">
-            <span class="item-name">亀の手塩茹で</span>
+
+          <div class="menu-item" data-image="img/keihan.jpg">
+            <span class="item-name">奄美鶏飯</span>
             <span class="dots"></span>
-            <span class="item-price">¥680</span>
+            <span class="item-price">¥800</span>
           </div>
         </div>
 
         <div class="category">
           <h2 class="category-title">🌶️ アジアン屋台</h2>
-          <div class="menu-item">
+          <div class="menu-item" data-image="img/gapao.jpg">
             <span class="item-name">ガパオライス</span>
             <span class="dots"></span>
             <span class="item-price">¥880</span>
           </div>
-          <div class="menu-item">
+          <div class="menu-item" data-image="img/green-curry.jpg">
             <span class="item-name">グリーンカレー</span>
-            <span class="dots"></span>
-            <span class="item-price">¥980</span>
-          </div>
-          <div class="menu-item">
-            <span class="item-name">ベトナムフォー</span>
             <span class="dots"></span>
             <span class="item-price">¥880</span>
           </div>
-          <div class="menu-item">
+
+          <div class="menu-item" data-image="img/kuaitiao.jpg">
+            <span class="item-name">クイッティアオ</span>
+            <span class="dots"></span>
+            <span class="item-price">¥880</span>
+          </div>
+
+          <div class="menu-item" data-image="img/spring-roll.jpg">
             <span class="item-name">生春巻き</span>
             <span class="dots"></span>
             <span class="item-price">¥580</span>
           </div>
-          <div class="menu-item">
+
+          <div class="menu-item" data-image="img/gyoza.jpg">
             <span class="item-name">揚げ餃子</span>
             <span class="dots"></span>
             <span class="item-price">¥680</span>
           </div>
-          <div class="menu-item">
+
+          <div class="menu-item" data-image="img/yum-woon-sen.jpg">
             <span class="item-name">ヤムウンセン</span>
             <span class="dots"></span>
             <span class="item-price">¥780</span>
@@ -219,6 +300,60 @@
         </div>
       </div>
     </div>
-    ```
+
+    <!-- モーダル -->
+    <div id="imageModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <img id="modalImage" class="modal-image" src="" alt="料理画像" />
+      </div>
+    </div>
+
+    <script>
+      // モーダル要素を取得
+      const modal = document.getElementById('imageModal');
+      const modalImage = document.getElementById('modalImage');
+      const closeBtn = document.querySelector('.close-modal');
+
+      // モーダルを開く関数
+      function openModal(imagePath) {
+        modalImage.src = imagePath;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      // モーダルを閉じる関数
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+
+      // メニューアイテムにクリックイベントを設定
+      document.querySelectorAll('.menu-item').forEach(item => {
+        item.addEventListener('click', function() {
+          const imagePath = this.getAttribute('data-image');
+          if (imagePath) {
+            openModal(imagePath);
+          }
+        });
+      });
+
+      // 閉じるボタンクリック
+      closeBtn.addEventListener('click', closeModal);
+
+      // モーダル背景クリックで閉じる
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // ESCキーで閉じる
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    </script>
   </body>
 </html>
