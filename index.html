@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>居酒屋メニュー</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Yu Gothic", "Hiragino Kaku Gothic Pro", sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 40px 20px;
+        min-height: 100vh;
+      }
+
+      .menu-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #d4313e 0%, #e94b3c 100%);
+        color: white;
+        padding: 40px;
+        text-align: center;
+        position: relative;
+      }
+
+      .header::before {
+        content: "🍺";
+        position: absolute;
+        left: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 40px;
+      }
+
+      .header::after {
+        content: "🍶";
+        position: absolute;
+        right: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 40px;
+      }
+
+      .header h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .header p {
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      .menu-content {
+        padding: 40px;
+      }
+
+      .category {
+        margin-bottom: 50px;
+      }
+
+      .category:last-child {
+        margin-bottom: 0;
+      }
+
+      .category-title {
+        font-size: 28px;
+        color: #d4313e;
+        border-bottom: 3px solid #d4313e;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .menu-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 18px 0;
+        border-bottom: 1px dashed #ddd;
+        transition: all 0.3s;
+      }
+
+      .menu-item:hover {
+        background: #fff9f0;
+        padding-left: 15px;
+        padding-right: 15px;
+        margin: 0 -15px;
+        border-radius: 8px;
+      }
+
+      .menu-item:last-child {
+        border-bottom: none;
+      }
+
+      .item-name {
+        font-size: 20px;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .item-price {
+        font-size: 24px;
+        color: #d4313e;
+        font-weight: bold;
+        white-space: nowrap;
+        margin-left: 20px;
+      }
+
+      .dots {
+        flex: 1;
+        border-bottom: 2px dotted #ddd;
+        margin: 0 15px 5px 15px;
+      }
+
+      @media (max-width: 600px) {
+        .header h1 {
+          font-size: 32px;
+        }
+
+        .menu-content {
+          padding: 25px;
+        }
+
+        .category-title {
+          font-size: 24px;
+        }
+
+        .item-name {
+          font-size: 18px;
+        }
+
+        .item-price {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="menu-container">
+      <div class="header">
+        <h1>🏮 居酒屋メニュー 🏮</h1>
+        <p>Welcome to our Izakaya</p>
+      </div>
+
+      <div class="menu-content">
+        <div class="category">
+          <h2 class="category-title">🐟 和の逸品</h2>
+          <div class="menu-item">
+            <span class="item-name">自家製鯵の開き</span>
+            <span class="dots"></span>
+            <span class="item-price">¥680</span>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">もずくさっぱり冷奴</span>
+            <span class="dots"></span>
+            <span class="item-price">¥480</span>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">鶏飯</span>
+            <span class="dots"></span>
+            <span class="item-price">¥780</span>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">亀の手塩茹で</span>
+            <span class="dots"></span>
+            <span class="item-price">¥680</span>
+          </div>
+        </div>
+
+        <div class="category">
+          <h2 class="category-title">🌶️ アジアン屋台</h2>
+          <div class="menu-item">
+            <span class="item-name">ガパオライス</span>
+            <span class="dots"></span>
+            <span class="item-price">¥880</span>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">グリーンカレー</span>
+            <span class="dots"></span>
+            <span class="item-price">¥980</span>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">ベトナムフォー</span>
+            <span class="dots"></span>
+            <span class="item-price">¥880</span>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">生春巻き</span>
+            <span class="dots"></span>
+            <span class="item-price">¥580</span>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">揚げ餃子</span>
+            <span class="dots"></span>
+            <span class="item-price">¥680</span>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">ヤムウンセン</span>
+            <span class="dots"></span>
+            <span class="item-price">¥780</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    ```
+  </body>
+</html>
